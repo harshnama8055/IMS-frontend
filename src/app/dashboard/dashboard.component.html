@@ -1,0 +1,47 @@
+<div class="kpi-grid">
+  <div class="card">
+    <h3>Total Stock</h3>
+    <div class="big">{{ totalStock | number }}</div>
+    <div class="small-muted">▲ 5.2% since last month</div>
+  </div>
+  <div class="card">
+    <h3>Low Stock Items</h3>
+    <div class="big">{{ lowStock }}</div>
+    <div class="small-muted" style="color:#ef4444">▼ 3.3%</div>
+  </div>
+  <div class="card">
+    <h3>Total Users</h3>
+    <div class="big">{{ totalUsers }}</div>
+  </div>
+  <div class="card">
+    <h3>Total Invoices</h3>
+    <div class="big">{{ totalInvoices }}</div>
+    <div class="small-muted" style="color:#10b981">▲ 12.3%</div>
+  </div>
+</div>
+
+<div class="grid-two">
+  <div class="card">
+    <h3>Stock Flow</h3>
+    <canvas #lineCanvas></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Product Categories</h3>
+    <canvas #doughnutCanvas></canvas>
+  </div>
+</div>
+
+<div class="card table-card">
+  <h3>Recent Invoices</h3>
+  <table>
+    <thead>
+    <tr><th>Invoice #</th><th>Date</th><th>Customer</th><th>Amount</th></tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let inv of invoices">
+      <td>{{inv.no}}</td><td>{{inv.date}}</td><td>{{inv.customer}}</td><td>{{inv.amount}}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

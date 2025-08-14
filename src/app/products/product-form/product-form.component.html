@@ -1,0 +1,29 @@
+<form (ngSubmit)="submit()">
+  <div>
+    <label>SKU</label>
+    <input [(ngModel)]="product.sku" name="sku" [readonly]="editMode" required />
+  </div>
+  <div>
+    <label>Name</label>
+    <input [(ngModel)]="product.name" name="name" required />
+  </div>
+  <div>
+    <label>Category</label>
+    <input [(ngModel)]="product.category" name="category" />
+  </div>
+  <div>
+    <label>Price</label>
+    <input type="number" [(ngModel)]="product.price" name="price" required />
+  </div>
+  <div>
+    <label>Stock</label>
+    <input type="number" [(ngModel)]="product.stockQuantity" name="stockQuantity" required />
+  </div>
+  <div>
+    <label>Description</label>
+    <textarea [(ngModel)]="product.description" name="description"></textarea>
+  </div>
+
+  <button type="submit">{{ editMode ? 'Update' : 'Create' }}</button>
+  <button type="button" (click)="router.navigate(['/products'])">Cancel</button>
+</form>

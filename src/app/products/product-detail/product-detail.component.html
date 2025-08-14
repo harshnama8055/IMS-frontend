@@ -1,0 +1,23 @@
+<div *ngIf="product">
+  <h2>{{product.name}} ({{product.sku}})</h2>
+  <p>{{product.description}}</p>
+  <p>Category: {{product.category}}</p>
+  <p>Price: {{product.price}}</p>
+  <p>Stock: {{product.stockQuantity}}</p>
+
+  <div *ngIf="product.imageUrl">
+    <h4>Image</h4>
+    <img src="product.imageUrl.startsWith('/uploads') ? ('/api' + product.imageUrl) : product.imageUrl" alt="img" width="200" />
+  </div>
+
+  <hr />
+  <h4>Upload Image File</h4>
+  <input type="file" (change)="onFileSelected($event)" />
+  <button (click)="uploadFile()">Upload</button>
+  <div *ngIf="uploadProgress">Uploading: {{uploadProgress}}%</div>
+
+  <hr />
+  <h4>Or save external image URL</h4>
+  <input [(ngModel)]="imageUrlInput" placeholder="https://..." />
+  <button (click)="updateImageUrl()">Save URL</button>
+</div>
